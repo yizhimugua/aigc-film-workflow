@@ -1,0 +1,59 @@
+{
+  "ACT_1": {
+    "act": "ACT_1",
+    "title": "描花 · 进寨 · 农家书屋初遇",
+    "script_ref": "SH_003–SH_013",
+    "mode": "T2V",
+    "duration": 20,
+    "resolution": "720p",
+    "model": "doubao-seedance-2-5-flash-261115",
+    "task_id": "cgt-20261207180015-h2o7r",
+    "video_url": "https://<REDACTED_TEMP_SIGNED_VIDEO_URL>",
+    "usage": {
+      "completion_tokens": 432900,
+      "total_tokens": 432900
+    },
+    "rate_per_m": 46.0,
+    "est_cny": 19.913,
+    "ts": "2026-12-07 02:01:36",
+    "file": "06_Seedance Prompt_1_W/EP01_Clips/EP01_ACT_1.mp4"
+  },
+  "ACT_2": {
+    "act": "ACT_2",
+    "title": "染坊学染断线风筝 · 热糍粑与全寨帮工",
+    "script_ref": "SH_014–SH_026",
+    "mode": "R2V(video)",
+    "duration": 20,
+    "resolution": "720p",
+    "model": "doubao-seedance-2-5-flash-261115",
+    "task_id": "cgt-20261207180749-xydkj",
+    "video_url": "https://<REDACTED_TEMP_SIGNED_VIDEO_URL>",
+    "usage": {
+      "completion_tokens": 864900,
+      "total_tokens": 864900
+    },
+    "rate_per_m": 28.0,
+    "est_cny": 24.217,
+    "ts": "2026-12-07 02:09:33",
+    "file": "06_Seedance Prompt_1_W/EP01_Clips/EP01_ACT_2.mp4"
+  },
+  "ACT_3": {
+    "act": "ACT_3",
+    "title": "黄昏青绿稻田交心 · 夜院清茶碰杯定行",
+    "script_ref": "SH_031–SH_038",
+    "mode": "R2V(video)",
+    "duration": 20,
+    "resolution": "720p",
+    "model": "doubao-seedance-2-5-flash-261115",
+    "task_id": "cgt-20261207180934-6isav",
+    "video_url": "https://<REDACTED_TEMP_SIGNED_VIDEO_URL>",
+    "usage": {
+      "completion_tokens": 864900,
+      "total_tokens": 864900
+    },
+    "rate_per_m": 28.0,
+    "est_cny": 24.217,
+    "ts": "2026-12-07 02:11:11",
+    "file": "06_Seedance Prompt_1_W/EP01_Clips/EP01_ACT_3.mp4"
+  }
+}

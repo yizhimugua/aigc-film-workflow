@@ -1,0 +1,23 @@
+[
+  {
+    "scene_id": 1,
+    "code": "S01",
+    "title": "山村晨雾与染坊（示例）",
+    "lighting": "dawn mist + Tyndall rays",
+    "lut": "01_Morning_Mist_WarmGold.cube"
+  },
+  {
+    "scene_id": 2,
+    "code": "S02",
+    "title": "木楼深夜火塘（示例）",
+    "lighting": "low-key knee-height warm firelight",
+    "lut": "02_Dong_Firepit_LowKey.cube"
+  },
+  {
+    "scene_id": 5,
+    "code": "S05",
+    "title": "高山云海金顶（示例）",
+    "lighting": "sunrise cloud sea warm gold",
+    "lut": "05_Fanjing_CloudSea_Gold.cube"
+  }
+]

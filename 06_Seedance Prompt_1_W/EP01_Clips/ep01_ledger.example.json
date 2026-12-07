@@ -1,0 +1,21 @@
+[
+  {
+    "id": "P01",
+    "title": "晨雾入寨（开篇纯净无字版）",
+    "script_ref": "SH_001",
+    "mode": "i2v",
+    "duration": 6,
+    "resolution": "720p",
+    "model": "doubao-seedance-2-5-flash-261115",
+    "task_id": "cgt-20261207175213-wpcyu",
+    "status": "succeeded",
+    "usage": {
+      "completion_tokens": 130180,
+      "total_tokens": 130180
+    },
+    "tokens": 130180,
+    "est_cny": 5.988,
+    "ts": "2026-12-07 01:53:16",
+    "file": "06_Seedance Prompt_1_W/EP01_Clips/EP01_P01.mp4"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "shot_id": 1,
+    "concept_ref_image": "10_Deliverables_W/posters/Guizhou_of_Love_Poster_Dawn_16x9.png",
+    "blender_whitebox_image": "",
+    "cloud_api_prompt": "Cinematic aerial slow push-in (<=3 deg/s) over lush emerald summer rice terraces and wooden village nestled in misty karst peaks at dawn, golden Tyndall sunbeams, gentle chimney smoke rising. Kodak Vision3 200T film grain, 24fps, natural atmosphere. Strictly NO text, NO subtitles, NO watermarks.",
+    "negative_prompt": "text, subtitle, watermark, logo, oversaturated HDR, plastic skin, fast erratic camera shake",
+    "nano_4k_prompt": "4K architectural & landscape lineart guidance of dawn karst valley terraces, crisp contour edges on warm archival paper.",
+    "full_v2_prompt": "[STYLE] Kodak Vision3 200T, 24fps, anamorphic natural bokeh\n[SHOT] SH_001 Aerial wide slow push-in\n[AUDIO] Gentle morning birdsong, soft breeze over rice leaves"
+  },
+  {
+    "shot_id": 2,
+    "concept_ref_image": "10_Deliverables_W/posters/Guizhou_of_Love_Poster_Wave_16x9.png",
+    "blender_whitebox_image": "05_3D Blender_1_W/renders/wb_S01_SH002_cloth_wave.png",
+    "cloud_api_prompt": "Low-angle cinematic shot in a sunny mountain dye courtyard. A hand-dyed indigo cotton cloth with white crackle-like resin patterns sweeps dramatically across the lens in the morning breeze like an ocean wave, parting to reveal a young woman hanging fabric in warm golden backlight. Kodak Vision3 200T, 24fps, zero text.",
+    "negative_prompt": "text, subtitle, watermark, synthetic glossy fabric, extra limbs",
+    "nano_4k_prompt": "4K lineart of three wooden drying racks and sweeping curved cloth foreground frame.",
+    "full_v2_prompt": "[STYLE] Kodak Vision3 200T\n[SHOT] SH_002 Cloth-wave transition reveal\n[AUDIO] Wet cotton cloth whoosh in breeze"
+  },
+  {
+    "shot_id": 14,
+    "concept_ref_image": "04_Storyboard_1_W/contact_sheets/ep01_cinema_final_qc_sheet.png",
+    "blender_whitebox_image": "05_3D Blender_1_W/renders/wb_S01_SH014_workshop_interior.png",
+    "cloud_api_prompt": "Medium-wide interior of a rustic wooden dye workshop locked strictly to 180-degree axis: indigo vat on frame left, long wooden worktable with small aged copper pot on frame right. Soft morning sunlight through lattice windows. Kodak Vision3 200T, 24fps, natural skin texture, zero text.",
+    "negative_prompt": "text, watermark, flipped left-right layout, modern fluorescent lighting, deformed fingers",
+    "nano_4k_prompt": "4K interior perspective lineart preserving left dye vat and right table spatial anchor.",
+    "full_v2_prompt": "[STYLE] Kodak Vision3 200T\n[ANCHOR] 180-deg axis: male left, female right\n[REF] Chain via R2V reference_video for exact actor & voice consistency"
+  },
+  {
+    "shot_id": 53,
+    "concept_ref_image": "",
+    "blender_whitebox_image": "05_3D Blender_1_W/renders/wb_S02_SH053_firepit_master.png",
+    "cloud_api_prompt": "Low-key intimate night interior inside a wooden stilt house around a recessed firepit slightly left of center. Iron kettle spout angled 30 degrees right. Knee-height warm amber firelight with ~1m falloff, shadows leaning right against dark timber wall. Kodak Vision3 200T, 24fps, zero text.",
+    "negative_prompt": "text, bright flat studio lighting, flipped 180-degree axis, modern plastic objects",
+    "nano_4k_prompt": "4K chiaroscuro blocking layout for SH_053/054/055 OTS alternation.",
+    "full_v2_prompt": "[STYLE] Kodak Vision3 200T low-key tungsten/firelight\n[CAMERA] Three-camera OTS plan verified in wb_S02_TOP_180axis_plan.png"
+  },
+  {
+    "shot_id": 94,
+    "concept_ref_image": "",
+    "blender_whitebox_image": "05_3D Blender_1_W/renders/wb_S05_SH094_summit_wide.png",
+    "cloud_api_prompt": "Majestic high-angle aerial push-in toward twin rocky mountain spires joined by a stone footbridge rising above a vast golden-lit sunrise sea of clouds, weathered layered rock formation in foreground. Kodak Vision3 200T, 24fps, <=3 deg/s motion, zero text.",
+    "negative_prompt": "text, watermark, floating rocks, CGI plastic look, oversaturated orange",
+    "nano_4k_prompt": "4K silhouette lineart verifying twin spire headroom and horizon line.",
+    "full_v2_prompt": "[STYLE] Kodak Vision3 200T\n[LUT] 05_Fanjing_CloudSea_Gold.cube"
+  },
+  {
+    "shot_id": 100,
+    "concept_ref_image": "10_Deliverables_W/posters/Guizhou_of_Love_Poster_CloudSea_16x9.png",
+    "blender_whitebox_image": "05_3D Blender_1_W/renders/wb_S05_SH100_cloudsea_back.png",
+    "cloud_api_prompt": "Poetic slow-motion back view of two young adults standing on lower-right rule of thirds (man on left, woman on right), gazing quietly over endless sunrise cloud sea as wind gently moves hair and linen clothing. Kodak Vision3 200T, 24fps, zero text.",
+    "negative_prompt": "text, swapped left-right positions, stiff mannequin pose, neon colors",
+    "nano_4k_prompt": "4K negative-space framing template leaving upper-right cloud clearance for title typography.",
+    "full_v2_prompt": "[STYLE] Kodak Vision3 200T\n[COMPOSITION] Lower-right rule of thirds, male left / female right"
+  }
+]

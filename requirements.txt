@@ -1,0 +1,13 @@
+# Core image / color grading / lineart dependencies
+pillow>=10.0.0
+numpy>=1.26.0
+opencv-python>=4.9.0
+
+# Video assembly (bundles standalone ffmpeg binary)
+imageio-ffmpeg>=0.5.1
+
+# Cloud video/image API runner (Volcengine Ark Seedance / MiniMax Hailuo)
+requests>=2.31.0
+
+# Optional: free Chinese TTS narration for animatic previews
+edge-tts>=6.1.12

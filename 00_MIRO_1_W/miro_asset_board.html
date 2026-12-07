@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>00_MIRO_1_W｜《贵州之恋》纯资产画布（只存资产 · 不跑生成）</title>
+<style>
+  :root {
+    --bg: #f5f2eb; --dot: #d6cfc2; --ink: #1e2430; --muted: #5a6270;
+    --indigo: #1f3c68; --gold: #b88428; --card: #ffffff; --border: #e1dacd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    background: var(--bg); color: var(--ink);
+    background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+  header {
+    position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 12px; padding: 12px 24px;
+    background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); box-shadow: 0 2px 12px rgba(25,35,55,0.06);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .pill { background: var(--indigo); color: #fff; font-size: 12px; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  .rule-pill { background: #fef3dc; color: #8c5a08; border: 1px solid #ecc97e; font-size: 12px; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  h1 { margin: 0; font-size: 18px; letter-spacing: 0.5px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  nav a, .btn {
+    text-decoration: none; color: var(--ink); background: #f2eee6; border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; font-weight: 500;
+  }
+  nav a:hover, .btn:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+  .btn.primary { background: var(--gold); color: #fff; border-color: var(--gold); }
+  main { max-width: 1480px; margin: 0 auto; padding: 24px; }
+  section {
+    background: rgba(255,255,255,0.82); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px 22px; margin-bottom: 24px; box-shadow: 0 4px 18px rgba(30,36,48,0.04);
+  }
+  section h2 {
+    margin: 0 0 6px; font-size: 17px; color: var(--indigo); display: flex; align-items: center; gap: 8px;
+  }
+  section .desc { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .grid.wide { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    cursor: pointer; transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(31,60,104,0.12); }
+  .card.pending { opacity: .82; border-style: dashed; cursor: default; }
+  .card.pending:hover { transform: none; box-shadow: none; }
+  .thumb { aspect-ratio: 16/9; background: #e9e4da; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb.empty { flex-direction: column; gap: 6px; color: #7a6f5c; font-size: 14px; padding: 12px; text-align: center; }
+  .meta { padding: 11px 14px; }
+  .meta .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
+  .meta p { margin: 5px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; white-space: nowrap; font-weight: 600; }
+  .tag.ok { background: #e3f4ea; color: #196b3d; }
+  .tag.warn { background: #fdf0d5; color: #9a5b00; }
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+  .swatch { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #fff; }
+  .swatch .col { height: 64px; }
+  .swatch .info { padding: 8px 10px; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border-radius: 10px; overflow: hidden; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: #f3efe7; color: var(--indigo); font-weight: 600; }
+  #lightbox {
+    display: none; position: fixed; inset: 0; z-index: 999; background: rgba(15,20,30,0.92);
+    align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+  }
+  #lightbox.show { display: flex; }
+  #lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  #lightbox p { color: #f1ede4; margin: 12px 0 0; font-size: 14px; }
+  #lightbox .close { position: fixed; top: 18px; right: 24px; color: #fff; font-size: 28px; cursor: pointer; background: rgba(255,255,255,0.12); width: 42px; height: 42px; border-radius: 50%; display:flex; align-items:center; justify-content:center; }
+  .zoom-bar { display: flex; align-items: center; gap: 6px; }
+  #boardWrap { transform-origin: top center; transition: transform .15s ease; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="pill">00_MIRO_1_W</span>
+    <h1>《贵州之恋》纯资产画布</h1>
+    <span class="rule-pill">📌 复刻 ROAYER 03:28 铁律：只存放资产 · 不跑生成</span>
+  </div>
+  <nav>
+    <a href="#chars">角色定妆</a>
+    <a href="#props">道具与纹样</a>
+    <a href="#scenes">11场景概念板</a>
+    <a href="#blender">Blender 3D白模</a>
+    <a href="#lineart">4K 线稿</a>
+    <a href="#color">柯达200T色板与LUT</a>
+    <a class="btn primary" href="../Production_Canvas_W/production_canvas.html">前往生产工作台 →</a>
+  </nav>
+  <div class="zoom-bar">
+    <button class="btn" onclick="setZoom(-0.1)">－</button>
+    <span id="zoomLabel" style="font-size:12px;min-width:42px;text-align:center;">100%</span>
+    <button class="btn" onclick="setZoom(0.1)">＋</button>
+    <button class="btn" onclick="resetZoom()">归位</button>
+  </div>
+</header>
+<main id="boardWrap">
+  <section id="chars">
+    <h2>一、角色定妆卡（03_Assets_1_W &amp; 03_Assets_2_W 拆半管理）</h2>
+    <p class="desc">双人同框 180° 轴线：<strong>沈东恒左（高半头）、韦柚恒右</strong>；祖孙同框：<strong>奶奶恒右、韦柚恒左</strong>。全片素颜写实、绝不磨皮。</p>
+    <div class="grid wide">
+      <div class="card pending">
+      <div class="thumb empty"><span>⏳ 待补齐</span><small>沈东 · 25岁（男主 / 旁白者）</small></div>
+      <div class="meta"><div class="row"><strong>沈东 · 25岁（男主 / 旁白者）</strong><span class="tag ok">已入库</span></div><p>细框圆角眼镜 · 浅灰衬衫 · 磨旧帆布包 · 磨损胶片相机</p></div>
+    </div>
+      <div class="card pending">
+      <div class="thumb empty"><span>⏳ 待补齐</span><small>韦柚/阿柚 · 24岁（女主 / 枫香染传承人）</small></div>
+      <div class="meta"><div class="row"><strong>韦柚/阿柚 · 24岁（女主 / 枫香染传承人）</strong><span class="tag ok">已入库</span></div><p>靛蓝立领布依衣 · 素银簪 · 梨涡 · 指缝淡蓝靛痕</p></div>
+    </div>
+      <div class="card pending">
+      <div class="thumb empty"><span>⏳ HTTP 503 待补</span><small>奶奶韦阿婆 · 75岁（大泪点配角）</small></div>
+      <div class="meta"><div class="row"><strong>奶奶韦阿婆 · 75岁（大泪点配角）</strong><span class="tag warn">HTTP 503 待补</span></div><p>青布包头 · 深靛右衽衣 · 真实皱纹老年斑 · 变形指节厚茧</p></div>
+    </div>
+    </div>
+  </section>
+
+  <section id="props">
+    <h2>二、核心道具与终版枫香染新布纹样（共 12 件）</h2>
+    <p class="desc">质感铁律：所有道具均须保留真实生活包浆与磨损，禁止崭新道具感；枫香染严禁混称苗族蜡染。</p>
+    <div class="grid wide" style="margin-bottom:16px;">
+      <div class="card pending">
+      <div class="thumb empty"><span>⏳ 待补齐</span><small>PROP_10 终版新枫香染布纹样</small></div>
+      <div class="meta"><div class="row"><strong>PROP_10 终版新枫香染布纹样</strong><span class="tag ok">已入库</span></div><p>蓝白青花瓷质感 · 有线风筝拴向寨子 · 紫亮侗家亮布镶边</p></div>
+    </div>
+      <div class="card pending">
+      <div class="thumb empty"><span>⏳ HTTP 503 待补</span><small>核心道具平铺质感设定板</small></div>
+      <div class="meta"><div class="row"><strong>核心道具平铺质感设定板</strong><span class="tag warn">HTTP 503 待补</span></div><p>采访本 · 枫香油笔铜锅 · 相机 · 粗瓷茶杯 · 断线风筝布 · 旧布</p></div>
+    </div>
+    </div>
+    <table>
+      <thead><tr><th style="width:90px">编号</th><th style="width:220px">道具名称</th><th style="width:240px">出现镜号</th><th>质感与连续性硬约束</th></tr></thead>
+      <tbody>
+        <tr><td><code>PROP_01</code></td><td><strong>手写采访本</strong></td><td>SH_001–SH_014</td><td>牛皮纸软面、微卷边；随旅程页角逐渐起毛</td></tr><tr><td><code>PROP_02</code></td><td><strong>复古胶片相机</strong></td><td>SH_002–SH_100</td><td>银黑金属机身、深棕皮带；常挂男主胸前，不切换现代微单</td></tr><tr><td><code>PROP_03</code></td><td><strong>靛蓝枫香染布</strong></td><td>SH_002, SH_014</td><td>手织土布、深靛蓝底冰裂白纹；逆光透出棉麻纤维质感</td></tr><tr><td><code>PROP_04</code></td><td><strong>铜锅与画笔</strong></td><td>SH_014</td><td>暗色包浆小铜锅、竹管细毛笔带挂绳；微冒热气</td></tr><tr><td><code>PROP_05</code></td><td><strong>粗陶茶杯（一对）</strong></td><td>EP01 尾声</td><td>灰绿釉粗陶、杯口暗褐边；夜院暖灯下微泛茶汤反光</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="scenes">
+    <h2>三、11 大实景电影概念情绪板（07_Video Reference_1_W）</h2>
+    <p class="desc">时间跨度约两个半月（7月上旬青绿稻浪+青刺梨 → 9月下旬金黄稻浪+金黄熟刺梨）。已实绘 9 张核心场景帧，其余待内置生图配额（约 5h）重置后一键补齐。</p>
+    <div class="grid">
+      <div class="card" onclick="openLightbox('../10_Deliverables_W/posters/Guizhou_of_Love_Poster_Dawn_16x9.png','SH_001 · 院线主海报 · 晨雾丁达尔光 · 16:9 NotoSerifSC + 暗朱砂黔印')">
+          <div class="thumb"><img src="../10_Deliverables_W/posters/Guizhou_of_Love_Poster_Dawn_16x9.png" loading="lazy" alt="SH_001 · 院线主海报 · 晨雾丁达尔光"></div>
+          <div class="meta"><div class="row"><strong>SH_001 · 院线主海报 · 晨雾丁达尔光</strong><span class="tag warn">海报示例</span></div><p>16:9 NotoSerifSC + 暗朱砂黔印</p></div>
+        </div><div class="card" onclick="openLightbox('../10_Deliverables_W/posters/Guizhou_of_Love_Poster_Wave_16x9.png','SH_002 · 院线海报 · 枫香染布掀浪 · 竖排东方非遗美学构图')">
+          <div class="thumb"><img src="../10_Deliverables_W/posters/Guizhou_of_Love_Poster_Wave_16x9.png" loading="lazy" alt="SH_002 · 院线海报 · 枫香染布掀浪"></div>
+          <div class="meta"><div class="row"><strong>SH_002 · 院线海报 · 枫香染布掀浪</strong><span class="tag warn">海报示例</span></div><p>竖排东方非遗美学构图</p></div>
+        </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ HTTP 503 待补</span><small>SH_012 · 农家书屋初遇</small></div>
+      <div class="meta"><div class="row"><strong>SH_012 · 农家书屋初遇</strong><span class="tag warn">HTTP 503 待补</span></div><p>待补齐（5h配额重置后）</p></div>
+    </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ HTTP 503 待补</span><small>SH_040 · 肇兴侗寨晨雾航拍</small></div>
+      <div class="meta"><div class="row"><strong>SH_040 · 肇兴侗寨晨雾航拍</strong><span class="tag warn">HTTP 503 待补</span></div><p>待补齐（5h配额重置后）</p></div>
+    </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ 已出图·可微调</span><small>SH_046 · 肇兴鼓楼侗族大歌</small></div>
+      <div class="meta"><div class="row"><strong>SH_046 · 肇兴鼓楼侗族大歌</strong><span class="tag warn">已出图·可微调</span></div><p>注：远景后排有少量男性歌者待精修</p></div>
+    </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ HTTP 503 待补</span><small>SH_053 · 肇兴深夜火塘夜谈</small></div>
+      <div class="meta"><div class="row"><strong>SH_053 · 肇兴深夜火塘夜谈</strong><span class="tag warn">HTTP 503 待补</span></div><p>待补概念图（已有Blender 3D白模）</p></div>
+    </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ 待补齐</span><small>SH_074 · 西江千户苗寨万家灯海</small></div>
+      <div class="meta"><div class="row"><strong>SH_074 · 西江千户苗寨万家灯海</strong><span class="tag ok">已入库</span></div><p>冷夜空 × 暖金灯海对比</p></div>
+    </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ 待补齐</span><small>SH_082 · 阿西里西彝族火把节</small></div>
+      <div class="meta"><div class="row"><strong>SH_082 · 阿西里西彝族火把节</strong><span class="tag ok">已入库</span></div><p>庄重仪式 · 严禁打花脸</p></div>
+    </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ 待补齐</span><small>SH_094 · 梵净山红云金顶破晓</small></div>
+      <div class="meta"><div class="row"><strong>SH_094 · 梵净山红云金顶破晓</strong><span class="tag ok">已入库</span></div><p>万顷云海 · 丁达尔金光</p></div>
+    </div><div class="card" onclick="openLightbox('../10_Deliverables_W/posters/Guizhou_of_Love_Poster_CloudSea_16x9.png','SH_100 · 院线海报 · 云海背影定格 · 右上留白避让人物头部')">
+          <div class="thumb"><img src="../10_Deliverables_W/posters/Guizhou_of_Love_Poster_CloudSea_16x9.png" loading="lazy" alt="SH_100 · 院线海报 · 云海背影定格"></div>
+          <div class="meta"><div class="row"><strong>SH_100 · 院线海报 · 云海背影定格</strong><span class="tag warn">海报示例</span></div><p>右上留白避让人物头部</p></div>
+        </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ HTTP 429 待补</span><small>SH_102 · 赤水丹霞黄昏赤壁</small></div>
+      <div class="meta"><div class="row"><strong>SH_102 · 赤水丹霞黄昏赤壁</strong><span class="tag warn">HTTP 429 待补</span></div><p>待补齐（配额耗尽）</p></div>
+    </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ HTTP 503 待补</span><small>SH_110 · 黄果树瀑布丰水期彩虹</small></div>
+      <div class="meta"><div class="row"><strong>SH_110 · 黄果树瀑布丰水期彩虹</strong><span class="tag warn">HTTP 503 待补</span></div><p>待补齐（5h配额重置后）</p></div>
+    </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ 待补齐</span><small>SH_116 · 荔波小七孔古桥</small></div>
+      <div class="meta"><div class="row"><strong>SH_116 · 荔波小七孔古桥</strong><span class="tag ok">已入库</span></div><p>翡翠绿溪水 · 午后柔光</p></div>
+    </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ HTTP 503 待补</span><small>SH_122 · 万峰林秋日黄昏</small></div>
+      <div class="meta"><div class="row"><strong>SH_122 · 万峰林秋日黄昏</strong><span class="tag warn">HTTP 503 待补</span></div><p>待补齐（5h配额重置后）</p></div>
+    </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ 需重绘</span><small>SH_129 · 青岩古镇背街石巷</small></div>
+      <div class="meta"><div class="row"><strong>SH_129 · 青岩古镇背街石巷</strong><span class="tag warn">需重绘</span></div><p>⚠️质检：左侧多1名相似男性需重绘</p></div>
+    </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ HTTP 429 待补</span><small>SH_144 · 箱底旧布落泪（大泪点）</small></div>
+      <div class="meta"><div class="row"><strong>SH_144 · 箱底旧布落泪（大泪点）</strong><span class="tag warn">HTTP 429 待补</span></div><p>待补齐（配额耗尽）</p></div>
+    </div><div class="card pending">
+      <div class="thumb empty"><span>⏳ HTTP 429 待补</span><small>SH_151 · 终幕好花红秋收闭环</small></div>
+      <div class="meta"><div class="row"><strong>SH_151 · 终幕好花红秋收闭环</strong><span class="tag warn">HTTP 429 待补</span></div><p>待补齐（配额耗尽）</p></div>
+    </div>
+    </div>
+  </section>
+
+  <section id="blender">
+    <h2>四、Blender 5.3.0 3D 空间白模与 180° 轴线机位图（05_3D Blender_1_W）</h2>
+    <p class="desc">Windows 本机实建 3 套可编辑 <code>.blend</code> 白模，硬锁定染坊纵深、<strong>火塘偏左/吊壶嘴右倾30°/影子右倾</strong> 与梵净山金顶构图。</p>
+    <div class="grid">
+      <div class="card" onclick="openLightbox('../05_3D Blender_1_W/renders/wb_S01_SH002_cloth_wave.png','S01 · SH_002 染坊布浪全景 · 院坝3排晾布架与风浪弧度')">
+          <div class="thumb"><img src="../05_3D Blender_1_W/renders/wb_S01_SH002_cloth_wave.png" loading="lazy" alt="S01 · SH_002 染坊布浪全景"></div>
+          <div class="meta"><div class="row"><strong>S01 · SH_002 染坊布浪全景</strong><span class="tag ok">已入库</span></div><p>院坝3排晾布架与风浪弧度</p></div>
+        </div><div class="card" onclick="openLightbox('../05_3D Blender_1_W/renders/wb_S01_SH014_workshop_interior.png','S01 · SH_014 染坊内景纵深 · 左染缸 · 右条案 · 铜锅')">
+          <div class="thumb"><img src="../05_3D Blender_1_W/renders/wb_S01_SH014_workshop_interior.png" loading="lazy" alt="S01 · SH_014 染坊内景纵深"></div>
+          <div class="meta"><div class="row"><strong>S01 · SH_014 染坊内景纵深</strong><span class="tag ok">已入库</span></div><p>左染缸 · 右条案 · 铜锅</p></div>
+        </div><div class="card" onclick="openLightbox('../05_3D Blender_1_W/renders/wb_S01_TOP_axis_plan.png','S01 · 俯视空间与180°轴线 · 红线标示双人轴线')">
+          <div class="thumb"><img src="../05_3D Blender_1_W/renders/wb_S01_TOP_axis_plan.png" loading="lazy" alt="S01 · 俯视空间与180°轴线"></div>
+          <div class="meta"><div class="row"><strong>S01 · 俯视空间与180°轴线</strong><span class="tag ok">已入库</span></div><p>红线标示双人轴线</p></div>
+        </div><div class="card" onclick="openLightbox('../05_3D Blender_1_W/renders/wb_S02_SH053_firepit_master.png','S02 · SH_053 火塘全景锚点 · 火塘偏左 · 壶嘴右倾30° · 暖红齐膝光')">
+          <div class="thumb"><img src="../05_3D Blender_1_W/renders/wb_S02_SH053_firepit_master.png" loading="lazy" alt="S02 · SH_053 火塘全景锚点"></div>
+          <div class="meta"><div class="row"><strong>S02 · SH_053 火塘全景锚点</strong><span class="tag ok">已入库</span></div><p>火塘偏左 · 壶嘴右倾30° · 暖红齐膝光</p></div>
+        </div><div class="card" onclick="openLightbox('../05_3D Blender_1_W/renders/wb_S02_SH054_ots_ayou.png','S02 · SH_054 过肩拍阿柚 · 越过沈东左肩 · 不越轴')">
+          <div class="thumb"><img src="../05_3D Blender_1_W/renders/wb_S02_SH054_ots_ayou.png" loading="lazy" alt="S02 · SH_054 过肩拍阿柚"></div>
+          <div class="meta"><div class="row"><strong>S02 · SH_054 过肩拍阿柚</strong><span class="tag ok">已入库</span></div><p>越过沈东左肩 · 不越轴</p></div>
+        </div><div class="card" onclick="openLightbox('../05_3D Blender_1_W/renders/wb_S02_SH055_ots_shendong.png','S02 · SH_055 过肩拍沈东 · 越过阿柚右肩 · 不越轴')">
+          <div class="thumb"><img src="../05_3D Blender_1_W/renders/wb_S02_SH055_ots_shendong.png" loading="lazy" alt="S02 · SH_055 过肩拍沈东"></div>
+          <div class="meta"><div class="row"><strong>S02 · SH_055 过肩拍沈东</strong><span class="tag ok">已入库</span></div><p>越过阿柚右肩 · 不越轴</p></div>
+        </div><div class="card" onclick="openLightbox('../05_3D Blender_1_W/renders/wb_S02_TOP_180axis_plan.png','S02 · 火塘180°轴线俯视图 · 绿块为53/54/55三机位')">
+          <div class="thumb"><img src="../05_3D Blender_1_W/renders/wb_S02_TOP_180axis_plan.png" loading="lazy" alt="S02 · 火塘180°轴线俯视图"></div>
+          <div class="meta"><div class="row"><strong>S02 · 火塘180°轴线俯视图</strong><span class="tag ok">已入库</span></div><p>绿块为53/54/55三机位</p></div>
+        </div><div class="card" onclick="openLightbox('../05_3D Blender_1_W/renders/wb_S05_SH094_summit_wide.png','S05 · SH_094 梵净山金顶俯视 · 双峰孤柱 · 天桥 · 蘑菇石')">
+          <div class="thumb"><img src="../05_3D Blender_1_W/renders/wb_S05_SH094_summit_wide.png" loading="lazy" alt="S05 · SH_094 梵净山金顶俯视"></div>
+          <div class="meta"><div class="row"><strong>S05 · SH_094 梵净山金顶俯视</strong><span class="tag ok">已入库</span></div><p>双峰孤柱 · 天桥 · 蘑菇石</p></div>
+        </div><div class="card" onclick="openLightbox('../05_3D Blender_1_W/renders/wb_S05_SH100_cloudsea_back.png','S05 · SH_100 云海双人背影 · 右下三分线 · 沈东左/阿柚右')">
+          <div class="thumb"><img src="../05_3D Blender_1_W/renders/wb_S05_SH100_cloudsea_back.png" loading="lazy" alt="S05 · SH_100 云海双人背影"></div>
+          <div class="meta"><div class="row"><strong>S05 · SH_100 云海双人背影</strong><span class="tag ok">已入库</span></div><p>右下三分线 · 沈东左/阿柚右</p></div>
+        </div>
+    </div>
+  </section>
+
+  <section id="lineart">
+    <h2>五、4K (3840×2160) 精细结构线稿样本（08_Nano Reference_1_W）</h2>
+    <p class="desc">复刻 ROAYER <code>04:55 8号 香蕉概念图（线稿·4K）</code>，供 Nano Banana / ControlNet / Seedance 精确控构图使用。</p>
+    <div class="grid">
+      
+    </div>
+  </section>
+
+  <section id="color">
+    <h2>六、柯达 Vision3 200T 色彩圣经与 3D LUT 实测对比（09_Color Grade_1_W）</h2>
+    <p class="desc">已生成 7 套标准 33×33×33 Adobe <code>.cube</code> LUT，可直接导入 DaVinci Resolve / Premiere / Photoshop / FFmpeg。</p>
+    <div class="palette" style="margin-bottom:16px;">
+      <div class="swatch"><div class="col" style="background:#1c3b6b"></div><div class="info"><strong>布依枫香靛蓝</strong><br>#1C3B6B · 染布/阿柚主色</div></div>
+      <div class="swatch"><div class="col" style="background:#d9c8ae"></div><div class="info"><strong>本白棉布/浅灰</strong><br>#D9C8AE · 沈东/留白基底</div></div>
+      <div class="swatch"><div class="col" style="background:#d99b43"></div><div class="info"><strong>柯达晨昏暖金</strong><br>#D99B43 · 黄金时刻高光</div></div>
+      <div class="swatch"><div class="col" style="background:#b84323"></div><div class="info"><strong>火塘炭火/丹霞红</strong><br>#B84323 · 2200K 低照度</div></div>
+      <div class="swatch"><div class="col" style="background:#2d6e5e"></div><div class="info"><strong>小七孔翡翠/夏稻</strong><br>#2D6E5E · 盛夏物候</div></div>
+      <div class="swatch"><div class="col" style="background:#3a2748"></div><div class="info"><strong>侗家紫亮布</strong><br>#3A2748 · SH_042/136 镶边</div></div>
+    </div>
+    <div class="grid wide">
+      
+    </div>
+  </section>
+</main>
+<div id="lightbox" onclick="closeLightbox()">
+  <span class="close">&times;</span>
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+</div>
+<script>
+  let z = 1;
+  function setZoom(d) { z = Math.min(1.5, Math.max(0.6, +(z + d).toFixed(2))); applyZoom(); }
+  function resetZoom() { z = 1; applyZoom(); }
+  function applyZoom() {
+    document.getElementById('boardWrap').style.transform = `scale(${z})`;
+    document.getElementById('zoomLabel').textContent = Math.round(z * 100) + '%';
+  }
+  function openLightbox(src, cap) {
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lbCap').textContent = cap;
+    document.getElementById('lightbox').classList.add('show');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('show'); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>

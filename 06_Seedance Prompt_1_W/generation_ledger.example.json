@@ -1,0 +1,70 @@
+[
+  {
+    "shot_id": 1,
+    "provider": "seedance",
+    "est_cny": 6.096,
+    "ts": "2026-12-07 00:12:25",
+    "task_id": "cgt-20261207160938-v9pp6",
+    "status": "succeeded",
+    "model": "doubao-seedance-2-5-260628",
+    "resolution": "720p",
+    "duration": 4,
+    "usage": {
+      "completion_tokens": 87086,
+      "total_tokens": 87086
+    },
+    "actual_est_cny": 6.096,
+    "file": "06_Seedance Prompt_1_W/Seedance_Clips/shot_001.mp4"
+  },
+  {
+    "shot_id": 2,
+    "provider": "seedance",
+    "est_cny": 4.006,
+    "ts": "2026-12-07 00:14:36",
+    "task_id": "cgt-20261207161303-dokn7",
+    "status": "succeeded",
+    "model": "doubao-seedance-2-5-flash-261115",
+    "resolution": "720p",
+    "duration": 4,
+    "usage": {
+      "completion_tokens": 87086,
+      "total_tokens": 87086
+    },
+    "actual_est_cny": 4.006,
+    "file": "06_Seedance Prompt_1_W/Seedance_Clips/shot_002.mp4"
+  },
+  {
+    "shot_id": 74,
+    "provider": "seedance",
+    "est_cny": 4.006,
+    "ts": "2026-12-07 00:15:33",
+    "task_id": "cgt-20261207161439-y16d2",
+    "status": "succeeded",
+    "model": "doubao-seedance-2-5-flash-261115",
+    "resolution": "720p",
+    "duration": 4,
+    "usage": {
+      "completion_tokens": 87086,
+      "total_tokens": 87086
+    },
+    "actual_est_cny": 4.006,
+    "file": "06_Seedance Prompt_1_W/Seedance_Clips/shot_074.mp4"
+  },
+  {
+    "shot_id": 100,
+    "provider": "seedance",
+    "est_cny": 4.006,
+    "ts": "2026-12-07 00:16:31",
+    "task_id": "cgt-20261207161537-2s48u",
+    "status": "succeeded",
+    "model": "doubao-seedance-2-5-flash-261115",
+    "resolution": "720p",
+    "duration": 4,
+    "usage": {
+      "completion_tokens": 87086,
+      "total_tokens": 87086
+    },
+    "actual_est_cny": 4.006,
+    "file": "06_Seedance Prompt_1_W/Seedance_Clips/shot_100.mp4"
+  }
+]

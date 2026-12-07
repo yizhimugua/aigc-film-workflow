@@ -1,0 +1,18 @@
+[
+  {
+    "id": "CHAR_01",
+    "name": "Lead Male (Example)",
+    "age": 25,
+    "wardrobe_anchor": "light gray linen shirt, thin round metal glasses, canvas messenger bag, vintage film camera",
+    "axis_side": "left",
+    "voice_style": "warm, calm, slightly slow literary baritone"
+  },
+  {
+    "id": "CHAR_02",
+    "name": "Lead Female (Example)",
+    "age": 24,
+    "wardrobe_anchor": "indigo hand-dyed side-fastening blouse, low bun with wooden hairpin, off-white linen apron",
+    "axis_side": "right",
+    "voice_style": "clear, natural, bright with subtle warmth"
+  }
+]

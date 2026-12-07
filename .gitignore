@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & Secrets (NEVER commit real keys or signed temp URLs!)
+.env
+.env.*
+!.env.example
+*api_key*
+*secret*
+06_Seedance Prompt_1_W/generation_ledger.json
+06_Seedance Prompt_1_W/EP01_Clips/ep01_ledger.json
+06_Seedance Prompt_1_W/EP01_Clips/ep01_cinema_ledger.json
+
+# Large video / audio media & temporary render buffers
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.wav
+*.mp3
+*.flac
+*.m4a
+_tmp_build/
+
+# Blender autosave backups
+*.blend1
+*.blend2
+
+# Local private scripts / full generated prompt dumps (keep *.example.* templates)
+00_Project Base_1_W/04_剧本/*_raw*.md
+02_Script_1_W/*_raw*.md
+02_Script_1_W/*_orig_backup.md
+06_Seedance Prompt_1_W/per_shot_packs/
+06_Seedance Prompt_1_W/by_scene/
+06_Seedance Prompt_1_W/all_*_prompts.json
+06_Seedance Prompt_1_W/all_*_prompts.csv
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
